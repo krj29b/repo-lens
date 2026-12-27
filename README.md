@@ -2,28 +2,18 @@
 
 **English** · [Polski](README.pl.md)
 
-RepoLens is a local dashboard for GitHub.com. FastAPI serves data from SQLite and a web interface built with Tailwind CSS and Chart.js. All you need to run RepoLens is Python 3.11 or later. Your browser loads CSS, scripts, icons, and fonts from the local server.
+RepoLens is a local dashboard for GitHub.com. FastAPI serves data from SQLite and a web interface built with Tailwind CSS and Chart.js. RepoLens requires Python 3.12 or later. Your browser loads CSS, scripts, icons, and fonts from the local server.
 
 ## Getting started
 
-Extract the ZIP archive, open a terminal in the directory containing `main.py`, and create a Python virtual environment.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), extract the ZIP archive, and open a terminal in the directory containing `pyproject.toml`. Run these commands on Linux, macOS, or Windows.
 
-**Linux and macOS**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+```sh
+uv sync --locked
+uv run python main.py
 ```
 
-**Windows PowerShell**
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-```
+`uv sync --locked` creates the project environment and installs the dependency versions recorded in `uv.lock`. For subsequent launches, just run `uv run python main.py`.
 
 Open [http://127.0.0.1:8765](http://127.0.0.1:8765). RepoLens starts in demo mode by default. It uses fictional data and a separate database at `data/demo.sqlite` and makes no requests to GitHub. Press Ctrl+C to stop the server.
 
@@ -59,13 +49,13 @@ The account associated with the token must have access to **Insights → Traffic
 
 3. Set the environment variable in the terminal where you run the app. The prompt hides the token as you type. Keep the token out of YAML files and your command history.
 
-**Bash with the virtual environment active**
+**Bash**
 
 ```bash
 read -r -s -p "GitHub token: " GITHUB_TOKEN
 echo
 export GITHUB_TOKEN
-python main.py
+uv run python main.py
 unset GITHUB_TOKEN
 ```
 
@@ -73,7 +63,7 @@ unset GITHUB_TOKEN
 
 ```powershell
 $env:GITHUB_TOKEN = Read-Host "GitHub token" -MaskInput
-.\.venv\Scripts\python.exe main.py
+uv run python main.py
 Remove-Item Env:GITHUB_TOKEN
 ```
 
@@ -85,7 +75,7 @@ At startup, FastAPI starts a single sync thread. The dashboard immediately displ
 
 **GitHub only provides traffic data for the last 14 days.** Run the app daily or every few days. After a longer break, you may be unable to recover missing days. The 30-day and 90-day charts use locally archived data. Charts show a gap for any day with incomplete data across the selected repositories. Today's figures cover only the period up to the latest reading.
 
-Run `python main.py --sync-only` for a one-time sync without starting the server. You can schedule this command locally if the scheduler has access to `GITHUB_TOKEN` and the Python interpreter in your virtual environment. RepoLens does not install a scheduler. Run only one process at a time. In this mode, a failed or incomplete sync returns a nonzero exit code.
+Run `uv run python main.py --sync-only` for a one-time sync without starting the server. For scheduled runs, set the working directory to the project root and make sure the scheduler has access to `uv` and `GITHUB_TOKEN`. RepoLens does not install a scheduler. Run only one process at a time. In this mode, a failed or incomplete sync returns a nonzero exit code.
 
 | Section | What RepoLens stores and how to interpret it |
 | --- | --- |
@@ -113,7 +103,7 @@ The `data/repos.sqlite` database stores the last successful reading for each sec
 - `github.py` contains the REST client, and `storage.py` manages SQLite in WAL mode.
 - `index.html`, `static/app.js`, and `styles.css` make up the interface. The project includes the compiled assets.
 - The Polish and English translations are in `static/i18n.js`. The preferences logic is in `static/preferences.js`.
-- Run the Python tests without a token using `python -m unittest discover -s tests -v`.
+- Run the Python tests without a token using `uv run python -m unittest discover -s tests -v`.
 - Run the preferences and translation tests with `node --test tests/preferences.test.cjs` (Node.js 18+).
 - After changing Tailwind classes, run `npm ci` and `npm run build`. Node.js is required to rebuild the interface and run the optional JavaScript tests.
 

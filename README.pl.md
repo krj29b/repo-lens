@@ -2,28 +2,18 @@
 
 [English](README.md) · **Polski**
 
-Lokalny dashboard dla GitHub.com. FastAPI udostępnia dane z SQLite oraz stronę w Tailwind CSS z wykresami Chart.js. Do uruchomienia wystarczy Python 3.11 lub nowszy. Przeglądarka pobiera CSS, skrypty, ikony i fonty z lokalnego serwera.
+Lokalny dashboard dla GitHub.com. FastAPI udostępnia dane z SQLite oraz stronę w Tailwind CSS z wykresami Chart.js. RepoLens wymaga Pythona 3.12 lub nowszego. Przeglądarka pobiera CSS, skrypty, ikony i fonty z lokalnego serwera.
 
 ## Pierwsze uruchomienie
 
-Rozpakuj ZIP, przejdź w terminalu do katalogu z plikiem `main.py` i utwórz środowisko Pythona.
+Zainstaluj [uv](https://docs.astral.sh/uv/getting-started/installation/), rozpakuj archiwum ZIP i otwórz terminal w katalogu z plikiem `pyproject.toml`. W systemach Linux, macOS i Windows wykonaj te same polecenia.
 
-**Linux i macOS**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
+```sh
+uv sync --locked
+uv run python main.py
 ```
 
-**Windows PowerShell**
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe main.py
-```
+`uv sync --locked` tworzy środowisko projektu i instaluje zależności w wersjach zapisanych w `uv.lock`. Przy kolejnych uruchomieniach wystarczy `uv run python main.py`.
 
 Otwórz [http://127.0.0.1:8765](http://127.0.0.1:8765). Domyślny tryb demonstracyjny używa fikcyjnych danych i osobnej bazy `data/demo.sqlite`. Nie łączy się z GitHubem. Serwer zatrzymasz skrótem Ctrl+C.
 
@@ -59,13 +49,13 @@ Konto powiązane z tokenem musi mieć dostęp do Insights → Traffic (zwykle ro
 
 3. Ustaw zmienną środowiskową w terminalu, z którego uruchamiasz aplikację. Wartość wpiszesz w ukrytym polu. Nie zapisuj tokena w YAML ani w historii poleceń.
 
-**Bash z aktywnym środowiskiem**
+**Bash**
 
 ```bash
 read -r -s -p "GitHub token: " GITHUB_TOKEN
 echo
 export GITHUB_TOKEN
-python main.py
+uv run python main.py
 unset GITHUB_TOKEN
 ```
 
@@ -73,7 +63,7 @@ unset GITHUB_TOKEN
 
 ```powershell
 $env:GITHUB_TOKEN = Read-Host "GitHub token" -MaskInput
-.\.venv\Scripts\python.exe main.py
+uv run python main.py
 Remove-Item Env:GITHUB_TOKEN
 ```
 
@@ -85,7 +75,7 @@ Przy starcie FastAPI uruchamia pojedynczy wątek synchronizacji. Interfejs od ra
 
 **Najważniejsze ograniczenie** — GitHub oferuje tylko ostatnie 14 dni Traffic. Uruchamiaj aplikację codziennie lub co kilka dni. Po dłuższej przerwie brakujące dni mogą być nie do odzyskania. Wykresy 30 i 90 dni korzystają z lokalnego archiwum. Bez kompletnych danych dla wybranych repozytoriów na wykresie pojawia się przerwa. Bieżący dzień obejmuje tylko czas do ostatniego pomiaru.
 
-Do jednorazowego pobrania bez serwera służy `python main.py --sync-only`. Możesz je wywoływać z lokalnego harmonogramu, który ma dostęp do zmiennej GITHUB_TOKEN i interpretera ze środowiska wirtualnego. Program sam nie instaluje harmonogramu. Używaj jednego procesu naraz. Nieudana lub niepełna synchronizacja w tym trybie kończy się kodem błędu.
+Do jednorazowego pobrania bez serwera służy `uv run python main.py --sync-only`. W harmonogramie ustaw główny katalog projektu jako katalog roboczy i zapewnij dostęp do programu `uv` oraz zmiennej `GITHUB_TOKEN`. Program sam nie instaluje harmonogramu. Używaj jednego procesu naraz. Nieudana lub niepełna synchronizacja w tym trybie kończy się kodem błędu.
 
 | Sekcja | Co jest zapisywane i jak czytać wynik |
 | --- | --- |
@@ -113,7 +103,7 @@ Baza `data/repos.sqlite` zachowuje ostatni udany wynik danej sekcji z każdego d
 - `github.py` zawiera klienta REST, a `storage.py` obsługuje SQLite w trybie WAL.
 - `index.html`, `static/app.js` i `styles.css` tworzą interfejs. Pliki po kompilacji są dołączone do projektu.
 - Słowniki polskie i angielskie znajdziesz w `static/i18n.js`, a obsługę ustawień w `static/preferences.js`.
-- Uruchom testy bez tokena poleceniem `python -m unittest discover -s tests -v`.
+- Uruchom testy bez tokena poleceniem `uv run python -m unittest discover -s tests -v`.
 - Testy ustawień i tłumaczeń uruchomisz poleceniem `node --test tests/preferences.test.cjs` (Node.js 18+).
 - Po zmianie klas Tailwind wykonaj `npm ci` i `npm run build`. Node.js jest potrzebny do przebudowy interfejsu i opcjonalnych testów JavaScript.
 
