@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RepoLens · GitHub</title>
+    <link rel="icon" href="/static/logo.svg" />
+    <script src="/static/preferences.js"></script>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script defer src="/static/chart.js"></script>
+    <script defer src="/static/i18n.js"></script>
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header class="bg-white border-b border-slate-200">
+      <div
+        class="wrap flex items-center justify-between flex-wrap gap-x-2 lg:gap-x-6"
+      >
+        <a
+          class="flex items-center gap-2.5 py-4 font-bold text-xl tracking-tight"
+          href="#overview"
+        >
+          <span
+            class="grid place-items-center rounded-[10px] bg-[#6555e8] w-9 h-9 text-white"
+          >
+            <svg
+              width="23"
+              height="23"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="6" cy="5" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <circle cx="6" cy="19" r="2.5" />
+              <path d="M6 8v8M18 9c0 7-12 2-12 7" />
+            </svg> </span
+          >RepoLens
+        </a>
+        <nav
+          class="order-3 lg:order-2 flex gap-6 lg:gap-5 xl:gap-8 overflow-x-auto w-full lg:w-auto lg:flex-1"
+          id="nav"
+        ></nav>
+        <div
+          class="order-2 lg:order-3 flex items-center gap-2 sm:gap-3 text-xs"
+        >
+          <div id="mode" class="flex items-center gap-3"></div>
+          <div class="flex items-center gap-2">
+            <div class="relative">
+              <select
+                id="language"
+                class="pref appearance-none pl-3 pr-7 font-medium"
+              >
+                <option value="pl" lang="pl">Polski</option>
+                <option value="en" lang="en">English</option>
+              </select>
+              <svg
+                aria-hidden="true"
+                class="absolute top-2.5 right-2 w-3.5 h-3.5 pointer-events-none"
+              >
+                <use href="/static/icons.svg#ChevronDown" />
+              </svg>
+            </div>
+            <button
+              type="button"
+              class="pref w-[34px] grid place-items-center"
+              id="theme"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap py-6 md:py-8">
+      <div class="flex flex-wrap gap-4 items-center justify-between mb-6">
+        <div>
+          <h1
+            class="text-[27px] leading-9 font-bold tracking-tight"
+            id="title"
+          ></h1>
+          <p
+            class="mt-1 flex items-center gap-2 text-[13px] text-slate-500"
+            id="stamp"
+            role="status"
+          ></p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <div class="relative">
+            <select
+              id="repo"
+              class="btn appearance-none pl-10 pr-9 max-w-[85vw]"
+            ></select>
+            <svg
+              class="absolute top-3 left-3 stroke-slate-500 pointer-events-none"
+            >
+              <use href="/static/icons.svg#BookMarked" />
+            </svg>
+            <svg
+              class="absolute top-3 right-3 stroke-slate-500 pointer-events-none"
+            >
+              <use href="/static/icons.svg#ChevronDown" />
+            </svg>
+          </div>
+          <button
+            id="refresh"
+            class="btn bg-[#6555e8] text-white border-transparent hover:bg-[#5544d8]"
+          >
+            <svg><use href="/static/icons.svg#RefreshCw" /></svg
+            ><span id="refresh-label"></span>
+          </button>
+        </div>
+      </div>
+      <div id="warnings" role="alert"></div>
+      <div id="content" class="space-y-5"></div>
+      <footer class="flex justify-between gap-6 text-xs text-slate-500 mt-6">
+        <span>RepoLens · GitHub REST API</span><span id="utc"></span>
+      </footer>
+    </main>
+  </body>
+</html>

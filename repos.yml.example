@@ -1,0 +1,5 @@
+# Zmień na false po wpisaniu własnych repozytoriów.
+demo: true
+repositories:
+  - twoj-login/aplikacja
+  - twoj-login/biblioteka

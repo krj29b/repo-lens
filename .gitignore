@@ -1,0 +1,7 @@
+.venv/
+.env*
+__pycache__/
+data/
+node_modules/
+.ruff_cache/
+repos.yml.back
